@@ -147,7 +147,7 @@ export default function PrivacyPolicyPage() {
       : POLICY_SECTIONS.filter((s) => s.audience === 'All' || s.audience === audienceFilter);
 
   return (
-    <div className="relative overflow-hidden py-14 lg:py-20">
+    <div className="relative overflow-x-clip py-14 lg:py-20">
       <div className="pointer-events-none absolute -top-32 left-1/4 h-[460px] w-[460px] rounded-full bg-indigo-600/20 blur-[140px]" />
       <div className="pointer-events-none absolute top-40 right-1/6 h-[360px] w-[360px] rounded-full bg-emerald-500/10 blur-[130px]" />
 
@@ -280,7 +280,25 @@ export default function PrivacyPolicyPage() {
         </div>
 
         {/* Main Policy Layout: Sticky TOC + Detailed Sections */}
-        <div className="grid gap-10 lg:grid-cols-12 items-start">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-12 items-start">
+          {/* Mobile Quick Jump TOC */}
+          <div className="lg:hidden rounded-2xl glass-panel p-4 space-y-3">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-indigo-300">
+              Jump to Section
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {visibleSections.map((sec) => (
+                <a
+                  key={sec.id}
+                  href={`#${sec.id}`}
+                  className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-slate-300 hover:bg-white/[0.1] hover:text-white"
+                >
+                  {sec.number}. {sec.title.split(' ')[0]}
+                </a>
+              ))}
+            </div>
+          </div>
+
           {/* Sticky Table of Contents */}
           <aside className="hidden lg:block lg:col-span-4 lg:sticky lg:top-24">
             <div className="rounded-3xl glass-panel p-6 space-y-4">

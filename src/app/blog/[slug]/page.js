@@ -7,11 +7,36 @@ import { BLOG_POSTS } from '../../../data/platformData';
 
 export default function BlogDetailPage() {
   const { slug } = useParams();
-  const post = BLOG_POSTS.find((p) => p.slug === slug) || BLOG_POSTS[0];
+  const post = BLOG_POSTS.find((p) => p.slug === slug);
+
+  if (!post) {
+    return (
+      <div className="relative overflow-x-clip py-20">
+        <div className="mx-auto max-w-2xl px-4 text-center sm:px-6">
+          <div className="rounded-3xl glass-panel p-8 sm:p-12 space-y-5">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+              Article Not Found
+            </h1>
+            <p className="text-sm text-slate-300">
+              We couldn’t find that guide. Browse all our partner playbooks in LockPay Insights.
+            </p>
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-2 rounded-full bg-indigo-600 px-6 py-3 text-sm font-bold text-white"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Browse All Articles
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
 
   return (
-    <div className="relative overflow-hidden py-14 lg:py-20">
+    <div className="relative overflow-x-clip py-14 lg:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-12">
         <Link
           to="/blog"

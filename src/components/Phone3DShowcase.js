@@ -93,7 +93,7 @@ export default function Phone3DShowcase() {
         className={`pointer-events-none absolute -inset-6 rounded-full bg-gradient-to-tr ${mode.glow} blur-3xl opacity-60`}
       />
 
-      <div className="perspective-1600 relative w-full max-w-[340px]">
+      <div className="perspective-1600 relative w-full max-w-[320px] sm:max-w-[340px]">
         <motion.div
           style={{
             rotateX,
@@ -102,7 +102,7 @@ export default function Phone3DShowcase() {
           }}
           animate={{ y: [0, -8, 0] }}
           transition={{ y: { duration: 5, repeat: Infinity, ease: 'easeInOut' } }}
-          className="relative mx-auto w-[290px] sm:w-[305px]"
+          className="relative mx-auto w-full max-w-[285px] sm:max-w-[305px]"
         >
           <motion.div
             style={{ transform: 'translateZ(56px)' }}
@@ -142,7 +142,7 @@ export default function Phone3DShowcase() {
             <div className="absolute -left-[4px] top-24 h-10 w-[3px] rounded-l bg-slate-600" />
             <div className="absolute -left-[4px] top-36 h-10 w-[3px] rounded-l bg-slate-600" />
 
-            <div className="relative h-[505px] overflow-hidden rounded-[2.1rem] bg-[#060B18] border border-white/10 flex flex-col justify-between p-4">
+            <div className="relative h-[475px] sm:h-[505px] overflow-hidden rounded-[2.1rem] bg-[#060B18] border border-white/10 flex flex-col justify-between p-3.5 sm:p-4">
               <div className="flex items-center justify-between text-[11px] text-slate-400 px-1">
                 <span className="font-mono font-medium text-slate-300">11:45</span>
                 <div className="h-4 w-16 rounded-full bg-black border border-white/10 flex items-center justify-center">

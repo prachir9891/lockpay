@@ -22,7 +22,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="relative overflow-hidden py-14 lg:py-20">
+    <div className="relative overflow-x-clip py-14 lg:py-20">
       <div className="pointer-events-none absolute -top-28 left-1/3 h-96 w-96 rounded-full bg-indigo-600/20 blur-[140px]" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
@@ -69,21 +69,47 @@ export default function ContactPage() {
                   <div>
                     <p className="font-semibold text-white">Partner Desk &amp; WhatsApp</p>
                     <p className="text-slate-400">
-                      Desk: {SITE_INFO.hq.phone}
+                      Desk:{' '}
+                      <a
+                        href={`tel:${SITE_INFO.hq.phone.replace(/\s+/g, '')}`}
+                        className="text-slate-200 hover:text-white underline-offset-2 hover:underline"
+                      >
+                        {SITE_INFO.hq.phone}
+                      </a>
                       <br />
-                      WhatsApp: {SITE_INFO.hq.whatsapp}
+                      WhatsApp:{' '}
+                      <a
+                        href={`https://wa.me/${SITE_INFO.hq.whatsapp.replace(/[^\d]/g, '')}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-emerald-300 hover:text-emerald-200 underline-offset-2 hover:underline"
+                      >
+                        {SITE_INFO.hq.whatsapp}
+                      </a>
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
                   <Mail className="mt-1 h-4 w-4 shrink-0 text-blue-400" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold text-white">Official Email</p>
-                    <p className="text-slate-400">
-                      Partners: {SITE_INFO.hq.email}
+                    <p className="text-slate-400 break-all">
+                      Partners:{' '}
+                      <a
+                        href={`mailto:${SITE_INFO.hq.email}`}
+                        className="text-slate-200 hover:text-white underline-offset-2 hover:underline"
+                      >
+                        {SITE_INFO.hq.email}
+                      </a>
                       <br />
-                      Support: {SITE_INFO.hq.supportEmail}
+                      Support:{' '}
+                      <a
+                        href={`mailto:${SITE_INFO.hq.supportEmail}`}
+                        className="text-slate-200 hover:text-white underline-offset-2 hover:underline"
+                      >
+                        {SITE_INFO.hq.supportEmail}
+                      </a>
                     </p>
                   </div>
                 </div>
@@ -97,16 +123,34 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-[#050914] p-4 space-y-2">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-indigo-300">BLR · WHITEFIELD · DINNUR MAIN RD</span>
-                  <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+              <div className="rounded-2xl border border-white/10 bg-[#050914] p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-mono text-indigo-300 truncate">BLR · WHITEFIELD · DINNUR MAIN RD</span>
+                  <span className="shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
                     Open Today
                   </span>
                 </div>
                 <p className="text-xs text-slate-400">
                   Walk-in partner briefings &amp; live LockPay hardware demos available by appointment.
                 </p>
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  <a
+                    href={`tel:${SITE_INFO.hq.phone.replace(/\s+/g, '')}`}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-3 py-2 text-xs font-semibold text-white hover:bg-white/[0.1] transition"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-indigo-300" />
+                    Call Desk
+                  </a>
+                  <a
+                    href={`https://wa.me/${SITE_INFO.hq.whatsapp.replace(/[^\d]/g, '')}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/30 px-3 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/30 transition"
+                  >
+                    <MessageSquare className="h-3.5 w-3.5 text-emerald-300" />
+                    WhatsApp
+                  </a>
+                </div>
               </div>
             </Tilt3DCard>
           </div>

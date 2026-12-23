@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="relative border-t border-white/[0.08] bg-[#040711] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <Link to="/" className="inline-block transition-transform duration-300 hover:scale-[1.02]">
               <LockPayLogo size="lg" showTagline />
@@ -115,7 +115,7 @@ export default function Footer() {
                 <Mail className="h-4 w-4 shrink-0 text-indigo-400" />
                 <a
                   href={`mailto:${SITE_INFO.hq.email}`}
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white transition-colors break-all"
                 >
                   {SITE_INFO.hq.email}
                 </a>

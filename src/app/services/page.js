@@ -121,7 +121,7 @@ export default function ServicesPage() {
   }, [faqCategory, faqSearch]);
 
   return (
-    <div className="relative overflow-hidden py-14 lg:py-20">
+    <div className="relative overflow-x-clip py-14 lg:py-20">
       <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-blue-600/20 blur-[130px]" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
@@ -140,7 +140,7 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-1.5">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 sm:gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-1.5">
             {SERVICE_TABS.map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -148,7 +148,7 @@ export default function ServicesPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => handleTabChange(tab.id)}
-                  className={`relative rounded-xl px-4 py-2 text-xs font-semibold transition cursor-pointer ${
+                  className={`relative rounded-xl px-3 sm:px-4 py-2 text-xs font-semibold transition cursor-pointer text-center ${
                     active ? 'text-white' : 'text-slate-300 hover:text-white'
                   }`}
                 >
@@ -317,7 +317,7 @@ export default function ServicesPage() {
                     {ledger.map((row) => (
                       <div
                         key={row.store}
-                        className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.03] px-3.5 py-2.5 text-xs"
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3.5 py-2.5 text-xs"
                       >
                         <span className="font-medium text-slate-200">{row.store}</span>
                         <div className="flex items-center gap-3 font-mono">
@@ -476,49 +476,72 @@ export default function ServicesPage() {
             </div>
 
             <div className="space-y-3">
-              {filteredFaqs.map((item, idx) => {
-                const isOpen = openIndex === idx;
-                return (
-                  <div
-                    key={item.question}
-                    className="rounded-2xl border border-white/[0.08] bg-white/[0.03] overflow-hidden"
+              {filteredFaqs.length === 0 ? (
+                <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-8 text-center space-y-3">
+                  <p className="font-display text-base font-bold text-white">
+                    No matching questions found
+                  </p>
+                  <p className="text-xs text-slate-400">
+                    Try another keyword or clear your category filter.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFaqSearch('');
+                      setFaqCategory('All');
+                      setOpenIndex(0);
+                    }}
+                    className="rounded-full bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer"
                   >
-                    <button
-                      type="button"
-                      onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                      className="flex w-full items-center justify-between gap-4 p-5 text-left cursor-pointer hover:bg-white/[0.02]"
+                    Reset FAQ Filters
+                  </button>
+                </div>
+              ) : (
+                filteredFaqs.map((item, idx) => {
+                  const isOpen = openIndex === idx;
+                  return (
+                    <div
+                      key={item.question}
+                      className="rounded-2xl border border-white/[0.08] bg-white/[0.03] overflow-hidden"
                     >
-                      <div>
-                        <span className="inline-block rounded-md bg-indigo-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-indigo-300 mb-1.5">
-                          {item.category}
-                        </span>
-                        <h3 className="font-display text-base font-bold text-white">{item.question}</h3>
-                      </div>
-                      <ChevronDown
-                        className={`h-5 w-5 shrink-0 text-slate-400 transition-transform duration-300 ${
-                          isOpen ? 'rotate-180 text-indigo-400' : ''
-                        }`}
-                      />
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => setOpenIndex(isOpen ? -1 : idx)}
+                        aria-expanded={isOpen}
+                        className="flex w-full items-center justify-between gap-4 p-5 text-left cursor-pointer hover:bg-white/[0.02]"
+                      >
+                        <div>
+                          <span className="inline-block rounded-md bg-indigo-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-indigo-300 mb-1.5">
+                            {item.category}
+                          </span>
+                          <h3 className="font-display text-base font-bold text-white">{item.question}</h3>
+                        </div>
+                        <ChevronDown
+                          className={`h-5 w-5 shrink-0 text-slate-400 transition-transform duration-300 ${
+                            isOpen ? 'rotate-180 text-indigo-400' : ''
+                          }`}
+                        />
+                      </button>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.25 }}
-                          className="overflow-hidden"
-                        >
-                          <div className="border-t border-white/[0.06] px-5 py-4 text-sm text-slate-300 leading-relaxed">
-                            {item.answer}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.25 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="border-t border-white/[0.06] px-5 py-4 text-sm text-slate-300 leading-relaxed">
+                              {item.answer}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })
+              )}
             </div>
           </div>
         )}

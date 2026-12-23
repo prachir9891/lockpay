@@ -1,8 +1,9 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 /**
  * Interactive 3D perspective card with cursor-tracked tilt and radial spotlight sheen.
+ * Disables cursor tilt on touch/coarse-pointer viewports so mobile scrolling stays smooth.
  */
 export default function Tilt3DCard({
   children,
@@ -12,6 +13,17 @@ export default function Tilt3DCard({
   onClick,
 }) {
   const ref = useRef(null);
+  const [canHoverTilt, setCanHoverTilt] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    setCanHoverTilt(mq.matches);
+    const onChange = (e) => setCanHoverTilt(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
 
@@ -27,7 +39,7 @@ export default function Tilt3DCard({
   const spotlight = useMotionTemplate`radial-gradient(360px circle at ${spotX} ${spotY}, ${glowColor}, transparent 70%)`;
 
   const handleMouseMove = (e) => {
-    if (!ref.current) return;
+    if (!canHoverTilt || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
@@ -47,12 +59,16 @@ export default function Tilt3DCard({
         onClick={onClick}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: 'preserve-3d',
-        }}
-        whileHover={{ z: 10 }}
+        style={
+          canHoverTilt
+            ? {
+                rotateX,
+                rotateY,
+                transformStyle: 'preserve-3d',
+              }
+            : undefined
+        }
+        whileHover={canHoverTilt ? { z: 10 } : undefined}
         className={`relative h-full rounded-2xl glass-panel glass-panel-hover overflow-hidden ${className}`}
       >
         <motion.div
@@ -60,7 +76,10 @@ export default function Tilt3DCard({
           className="pointer-events-none absolute inset-0"
           style={{ background: spotlight }}
         />
-        <div className="relative z-10 h-full" style={{ transform: 'translateZ(18px)' }}>
+        <div
+          className="relative z-10 h-full"
+          style={canHoverTilt ? { transform: 'translateZ(18px)' } : undefined}
+        >
           {children}
         </div>
       </motion.div>

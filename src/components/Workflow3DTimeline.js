@@ -96,18 +96,18 @@ export default function Workflow3DTimeline() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="rounded-xl bg-white/[0.04] p-3 border border-white/[0.06]">
-                    <p className="text-[11px] text-slate-400">Latency</p>
-                    <p className="mt-1 font-mono text-sm font-bold text-white">1.4s</p>
+                <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                  <div className="rounded-xl bg-white/[0.04] p-2.5 sm:p-3 border border-white/[0.06]">
+                    <p className="text-[10px] sm:text-[11px] text-slate-400">Latency</p>
+                    <p className="mt-1 font-mono text-xs sm:text-sm font-bold text-white">1.4s</p>
                   </div>
-                  <div className="rounded-xl bg-white/[0.04] p-3 border border-white/[0.06]">
-                    <p className="text-[11px] text-slate-400">Policy State</p>
-                    <p className="mt-1 font-mono text-sm font-bold text-indigo-300">Enforced</p>
+                  <div className="rounded-xl bg-white/[0.04] p-2.5 sm:p-3 border border-white/[0.06]">
+                    <p className="text-[10px] sm:text-[11px] text-slate-400">Policy State</p>
+                    <p className="mt-1 font-mono text-xs sm:text-sm font-bold text-indigo-300">Enforced</p>
                   </div>
-                  <div className="rounded-xl bg-white/[0.04] p-3 border border-white/[0.06]">
-                    <p className="text-[11px] text-slate-400">Manual Effort</p>
-                    <p className="mt-1 font-mono text-sm font-bold text-emerald-300">Zero</p>
+                  <div className="rounded-xl bg-white/[0.04] p-2.5 sm:p-3 border border-white/[0.06]">
+                    <p className="text-[10px] sm:text-[11px] text-slate-400">Manual Effort</p>
+                    <p className="mt-1 font-mono text-xs sm:text-sm font-bold text-emerald-300">Zero</p>
                   </div>
                 </div>
 

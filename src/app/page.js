@@ -35,12 +35,12 @@ export default function HomePage() {
   const hoursSavedMonthly = Math.round(devicesPerMonth * 0.65);
 
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative overflow-x-clip">
       <HeroSection />
 
       {/* METRICS BAR */}
       <section className="border-y border-white/[0.08] bg-[#070D1D]/80 py-10">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 sm:gap-6 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
           {HERO_METRICS.map((metric, idx) => (
             <motion.div
               key={metric.label}
@@ -48,9 +48,9 @@ export default function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.08 }}
-              className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5"
+              className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 sm:p-5"
             >
-              <p className="font-display text-3xl sm:text-4xl font-extrabold text-white">
+              <p className="font-display text-2xl sm:text-4xl font-extrabold text-white">
                 <AnimatedCounter value={metric.value} suffix={metric.suffix} />
               </p>
               <p className="mt-1.5 text-sm font-semibold text-indigo-300">{metric.label}</p>
@@ -176,6 +176,7 @@ export default function HomePage() {
                     </div>
                     <input
                       type="range"
+                      aria-label="Financed Smartphones per Month"
                       min={20}
                       max={1000}
                       step={10}
@@ -194,6 +195,7 @@ export default function HomePage() {
                     </div>
                     <input
                       type="range"
+                      aria-label="Average Smartphone Price in Rupees"
                       min={8000}
                       max={45000}
                       step={1000}

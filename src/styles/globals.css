@@ -7,11 +7,11 @@
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   }
 
-  body {
+  html, body {
     font-family: var(--font-sans);
     background-color: #050914;
     color: #f1f5f9;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {

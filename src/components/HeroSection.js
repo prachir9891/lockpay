@@ -49,18 +49,18 @@ export default function HeroSection() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-3 gap-4 pt-4 border-t border-white/[0.08] max-w-lg">
+          <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-white/[0.08] max-w-lg">
             <div>
-              <p className="text-xs text-slate-400">Activation Speed</p>
-              <p className="mt-0.5 font-display text-lg font-bold text-white">&lt; 60 Sec</p>
+              <p className="text-[11px] sm:text-xs text-slate-400">Activation Speed</p>
+              <p className="mt-0.5 font-display text-base sm:text-lg font-bold text-white">&lt; 60 Sec</p>
             </div>
             <div>
-              <p className="text-xs text-slate-400">Unlock Latency</p>
-              <p className="mt-0.5 font-display text-lg font-bold text-emerald-400">Instant UPI</p>
+              <p className="text-[11px] sm:text-xs text-slate-400">Unlock Latency</p>
+              <p className="mt-0.5 font-display text-base sm:text-lg font-bold text-emerald-400">Instant UPI</p>
             </div>
             <div>
-              <p className="text-xs text-slate-400">OS Control</p>
-              <p className="mt-0.5 font-display text-lg font-bold text-indigo-300">Policy-Level</p>
+              <p className="text-[11px] sm:text-xs text-slate-400">OS Control</p>
+              <p className="mt-0.5 font-display text-base sm:text-lg font-bold text-indigo-300">Policy-Level</p>
             </div>
           </div>
         </motion.div>
